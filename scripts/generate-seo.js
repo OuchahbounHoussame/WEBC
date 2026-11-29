@@ -1118,6 +1118,121 @@ function prerenderBlogPages(templateHtml) {
   }
 }
 
+// ── 8. Prerender Homepage ─────────────────────────────────────
+function prerenderHomePage(templateHtml) {
+  const productsListHtml = products.map(product => {
+    const isFree = product.isFree || product.id === 2;
+    const url = (product.id === 12 || product.slug === 'christmas-holly-car-hanging-crochet-pattern')
+      ? `/patterns/christmas-holly-car-hanging-crochet-pattern`
+      : `/product/${product.id}`;
+    return `
+      <article style="background: #ffffff; border: 1px solid #ebd9ea; border-radius: 16px; padding: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.03);">
+        <h3 style="font-size: 20px; color: #482750; margin: 0 0 8px;">
+          <a href="${url}" style="color: #482750; text-decoration: none;">${product.name}</a>
+        </h3>
+        <p style="font-size: 14px; color: #7f6885; margin: 0 0 10px;">
+          ${product.skill} &bull; ${product.terms || 'US Terms'} &bull; Hook: ${product.hook || '2.5 mm'} &bull; ${product.pages || 6} Pages
+        </p>
+        <p style="font-size: 15px; color: #554458; margin: 0 0 12px; line-height: 1.5;">
+          ${product.description}
+        </p>
+        <div style="font-size: 18px; font-weight: 800; color: ${isFree ? '#059669' : '#be6c87'};">
+          ${isFree ? '100% FREE PDF' : `$${Number(product.price).toFixed(2)} USD`}
+        </div>
+        <a href="${url}" style="display: inline-block; margin-top: 10px; background: #be6c87; color: #ffffff; padding: 8px 18px; border-radius: 50px; text-decoration: none; font-size: 13px; font-weight: 700;">
+          View Pattern &amp; Step Photos &rarr;
+        </a>
+      </article>
+    `;
+  }).join('');
+
+  const homeSemanticContent = `
+    <div class="homepage-prerendered" style="max-width: 1100px; margin: 0 auto; padding: 32px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+      <header style="text-align: center; margin-bottom: 40px;">
+        <h1 style="font-size: 34px; color: #482750; margin: 0 0 12px; font-family: Georgia, serif;">
+          Cozy Stitches — Premium Handmade Crochet PDF Patterns
+        </h1>
+        <p style="font-size: 18px; color: #7f6885; max-width: 720px; margin: 0 auto 16px; line-height: 1.6;">
+          Download charming, step-by-step crochet &amp; amigurumi PDF patterns instantly. Clear instructions, full-color step photos, and beginner-friendly guides in standard US crochet terms.
+        </p>
+        <div style="display: inline-block; background: #fee6ea; border: 1px solid #ebd9ea; color: #be6c87; padding: 10px 24px; border-radius: 50px; font-weight: 700; font-size: 14px;">
+          🎉 Holiday Cyber &amp; Black Friday Sale: All Pattern PDFs $1.99 Instant Download!
+        </div>
+      </header>
+
+      <section id="products" style="margin-bottom: 48px;">
+        <h2 style="font-size: 26px; color: #482750; margin-bottom: 20px; font-family: Georgia, serif; text-align: center;">
+          Handmade Crochet &amp; Amigurumi Pattern Collection
+        </h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;">
+          ${productsListHtml}
+        </div>
+      </section>
+
+      <section id="how-it-works" style="margin-bottom: 48px; padding: 32px 24px; background: #fdf8fa; border: 1px solid #ebd9ea; border-radius: 20px;">
+        <h2 style="font-size: 24px; color: #482750; margin-bottom: 18px; font-family: Georgia, serif; text-align: center;">
+          How Cozy Stitches Patterns Work
+        </h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 20px;">
+          <div style="text-align: center;">
+            <div style="font-size: 28px; margin-bottom: 8px;">⚡</div>
+            <h3 style="font-size: 17px; color: #482750; margin-bottom: 6px;">1. Instant Digital Access</h3>
+            <p style="font-size: 14px; color: #554458; line-height: 1.5;">Get direct access to your high-resolution printable PDF immediately after checkout, with an email copy sent to your inbox.</p>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-size: 28px; margin-bottom: 8px;">📸</div>
+            <h3 style="font-size: 17px; color: #482750; margin-bottom: 6px;">2. Full-Color Photo Guides</h3>
+            <p style="font-size: 14px; color: #554458; line-height: 1.5;">Every pattern includes original step-by-step assembly photos, stitch abbreviation guides, and video tutorial links for tricky steps.</p>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-size: 28px; margin-bottom: 8px;">🖨️</div>
+            <h3 style="font-size: 17px; color: #482750; margin-bottom: 6px;">3. Lifetime Re-Download</h3>
+            <p style="font-size: 14px; color: #554458; line-height: 1.5;">Print-ready on A4 and US Letter sizes. You can re-download your purchased PDF patterns anytime using your purchase email.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" style="margin-bottom: 48px; padding: 24px; background: #ffffff; border: 1px solid #ebd9ea; border-radius: 16px;">
+        <h2 style="font-size: 22px; color: #482750; margin-bottom: 12px; font-family: Georgia, serif;">
+          About Cozy Stitches Studio
+        </h2>
+        <p style="font-size: 15px; color: #554458; line-height: 1.7; margin-bottom: 12px;">
+          Cozy Stitches (<strong>shopcozystitches.com</strong>) is an independent crochet pattern design studio and craft publisher. We specialize exclusively in downloadable digital crochet PDF patterns, holiday amigurumi collections, charming keychains, and handmade gift projects.
+        </p>
+        <p style="font-size: 15px; color: #554458; line-height: 1.7; margin: 0;">
+          All patterns are written in standard US crochet terminology with metric and imperial measurements, recommended yarn weights (Sport / DK / Worsted), and precise hook sizes to guarantee beautiful finished handmade creations.
+        </p>
+      </section>
+
+      <section id="faq" style="margin-bottom: 48px; padding: 24px; background: #fdf8fa; border: 1px solid #ebd9ea; border-radius: 16px;">
+        <h2 style="font-size: 22px; color: #482750; margin-bottom: 16px; font-family: Georgia, serif;">
+          Frequently Asked Questions
+        </h2>
+        <div style="margin-bottom: 16px;">
+          <h3 style="font-size: 16px; color: #482750; margin: 0 0 6px;">Are these physical items or digital patterns?</h3>
+          <p style="font-size: 14px; color: #554458; margin: 0; line-height: 1.6;">All products on shopcozystitches.com are digital PDF crochet patterns available for instant download. No physical items will be shipped.</p>
+        </div>
+        <div style="margin-bottom: 16px;">
+          <h3 style="font-size: 16px; color: #482750; margin: 0 0 6px;">What crochet terminology is used?</h3>
+          <p style="font-size: 14px; color: #554458; margin: 0; line-height: 1.6;">All Cozy Stitches patterns are written in standard US crochet terms (sc, inc, dec, hdc, dc, sl st) with complete abbreviation conversion guides included in each PDF.</p>
+        </div>
+        <div>
+          <h3 style="font-size: 16px; color: #482750; margin: 0 0 6px;">How do I receive my pattern after purchase?</h3>
+          <p style="font-size: 14px; color: #554458; margin: 0; line-height: 1.6;">Immediately after completing your purchase, an instant download button appears on your confirmation screen, and an automated email with your permanent download link is sent to your inbox.</p>
+        </div>
+      </section>
+    </div>
+  `;
+
+  const homeHtml = templateHtml.replace(
+    '<div id="root"></div>',
+    `<div id="root">${homeSemanticContent}</div>`
+  );
+
+  fs.writeFileSync(path.join(rootDir, 'dist', 'index.html'), homeHtml, 'utf8');
+  console.log('✓ Prerendered homepage (dist/index.html) with semantic catalog, schema & studio info');
+}
+
 // ── Execute Pipeline ──────────────────────────────────────────
 const distDir = path.join(rootDir, 'dist');
 const publicDir = path.join(rootDir, 'public');
@@ -1146,12 +1261,13 @@ if (fs.existsSync(distDir)) {
 }
 console.log('✓ 404.html generated for HTTP 404 responses');
 
-// 4. Prerender product and blog pages if dist exists
+// 4. Prerender homepage, product and blog pages if dist exists
 const distIndex = path.join(distDir, 'index.html');
 if (fs.existsSync(distIndex)) {
   const templateHtml = fs.readFileSync(distIndex, 'utf8');
   prerenderProductPages(templateHtml);
   prerenderBlogPages(templateHtml);
+  prerenderHomePage(templateHtml);
 } else {
   console.warn('! dist/index.html not found, prerender skipped (will run post-build).');
 }
